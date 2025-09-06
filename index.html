@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Para meu amorzinho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rose-1: #b81c1c;
+    --rose-2: #d2211e;
+    --accent: #b01430;
+    --card-bg: rgba(255,255,255,0.9);
+    --glass: rgba(255,255,255,0.14);
+    --glass-strong: rgba(255,255,255,0.22);
+    --text-dark: #222;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+   background: url(https://cdnb.artstation.com/p/assets/images/images/053/511/071/original/yuki-pixels-animx10.gif?1662392774);
+ background-size: 100%;
+    color:var(--text-dark);
+    overflow-x:hidden;
+  }
+
+
+  /* ---------- PAGE LAYOUT ---------- */
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:1100px;
+    margin:32px auto;
+    padding:28px;
+  }
+
+  header.site-hero{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    padding:18px;
+    border-radius:18px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.7), rgba(255,255,255,0.6));
+    box-shadow: 0 8px 24px rgba(18,18,18,0.06);
+    backdrop-filter: blur(6px);
+  }
+  .logo {
+    width:86px;
+    height:86px;
+    border-radius:20px;
+    background:linear-gradient(180deg,#470512,#6a071e);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: inset 0 -6px 20px rgba(0,0,0,0.06);
+    font-weight:700;color:#fff;font-size:22px;
+  }
+  header .texts h1{
+    margin:0;font-size:1.6rem;line-height:1.05;
+    color:#2b0a1b;
+  }
+  header .texts p{margin:6px 0 0;color:#5a2b36;font-size:0.95rem}
+
+  /* Controls (music) */
+  .controls{
+    margin-left:auto; display:flex; gap:10px; align-items:center;
+  }
+  .btn {
+    display:inline-flex; align-items:center; gap:10px;
+    padding:10px 14px;border-radius:12px;border:0;cursor:pointer;
+    background:linear-gradient(180deg,var(--accent),#d63b56); color:white; font-weight:600;
+    box-shadow: 0 6px 18px rgba(255,77,109,0.22);
+  }
+  .btn.ghost { background:transparent; color:var(--accent); border:1px solid rgba(255,77,109,0.12) }
+
+  main {
+    margin-top:22px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:22px;
+  }
+
+  /* Left column (content) */
+  .card{
+    background:var(--card-bg);
+    padding:18px;border-radius:14px; box-shadow: 0 8px 30px rgba(20,12,20,0.04);
+  }
+
+  .pokedex-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:12px;
+  }
+  .poke-badge{padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff,#fff); text-align:left}
+  .poke-badge h3{margin:0;font-size:1rem;color:#bd2140}
+  .poke-badge p{margin:6px 0 0;font-size:0.92rem;color:#4d2b33}
+
+  .gallery {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
+  }
+  .gallery img{width:80%; height:82px; object-fit:cover; border-radius:10px; box-shadow:0 10px 20px rgba(0,0,0,0.08)}
+
+  /* Right column (sidebar) */
+  .sidebar .big {
+    font-size:2.2rem; font-weight:700; color:#431226;
+  }
+  .small { color:#6b3b44; font-size:0.95rem; margin-top:6px }
+
+  .letter textarea{
+    width:100%; height:120px; resize:vertical; padding:12px; border-radius:10px; border:1px solid #eee; font-size:0.98rem;
+  }
+
+  .secret {
+    display:flex; gap:8px; align-items:center;
+  }
+
+  footer{
+    margin-top:28px; text-align:center; color:#ff0000; font-size:0.92rem;
+  }
+
+  /* ---------- MEDIA QUERIES (mobile first responsive) ---------- */
+  @media (max-width:1000px){
+    main { grid-template-columns: 1fr; }
+    .gallery img{height:120px}
+  }
+  @media (max-width:600px){
+    .logo{width:66px;height:66px;border-radius:14px;font-size:18px}
+    header.site-hero{flex-direction:column;align-items:flex-start;gap:12px;padding:14px}
+    .controls{width:100%; justify-content:space-between;}
+    .gallery{grid-template-columns:repeat(2,1fr)}
+    .gallery img{height:110px}
+    .runner{display:none} /* simplify on phones: hide runners to reduce CPU & clutter */
+  }
+
+  /* small decorative hearts animation */
+  .heart {
+    display:inline-block; width:18px; height:18px; background:radial-gradient(circle, #fff 20%, transparent 21%), linear-gradient(45deg,#ff6b8a 0%, #ff3b5a 100%);
+    transform: rotate(-45deg); border-radius:3px; position:relative;
+  }
+  .heart::before, .heart::after{
+    content:''; position:absolute; width:18px; height:18px; background:inherit; border-radius:50%;
+    top:-9px; left:0;
+  }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header class="site-hero card" role="banner">
+    <div class="logo"> ♥</div>
+    <div class="texts">
+      <h1>My Amorzinho</h1>
+     
+    </div>
+
+    <div class="controls">
+      <button id="playBtn" class="btn" title="Tocar / pausar música">▶︎ Tocar música</button>
+      <button id="muteBtn" class="btn ghost" title="Mudo / som">🔈 Mudo</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- LEFT: conteúdo -->
+    <section class="card" aria-labelledby="sobre">
+      <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+        <div>
+          <h2 id="sobre" style="margin:0;color:#b12b45">Nosso Amor !!</h2>
+          <div class="small">Começamos em <strong>23/04/2025</strong> — <span id="daysText" style="font-weight:700"></span></div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;color:#7a3a45">Pessoa favorita</div>
+          <div style="font-weight:700;font-size:1.1rem;color:#f32c4a">Vitória Caroline Aparecida Rosa</div>
+        </div>
+      </div>
+
+      <hr style="margin:14px 0;border:none;border-top:1px solid #fde8ed">
+
+      <div class="pokedex-grid" aria-hidden="false">
+        <div class="poke-badge">
+          <h3>Safadeza</h3>
+          <p>69/10</p>
+        </div>
+        <div class="poke-badge">
+          <h3>Carinho</h3>
+          <p>1000/10</p>
+        </div>
+        <div class="poke-badge">
+          <h3>Amor</h3>
+          <p>A gente se ama muito !!</p>
+        </div>
+        <div class="poke-badge">
+          <h3>Sonho</h3>
+          <p>Botar um anel no seu dedo !!</p>
+        </div>
+      </div>
+
+      <hr style="margin:14px 0;border:none;border-top:1px solid #fde8ed">
+
+      <h3 style="margin:0 0 10px;color:#8f2940">fotinha ❤</h3>
+      <div class="gallery" aria-hidden="false">
+        <!-- imagens de exemplo — substitua pelos seus arquivos -->
+        <img src="1.jpg" alt="foto 1">
+        <img src="2.jpg" alt="foto 2">
+        <img src="3.jpg" alt="foto 3">
+        <img src="4.jpg" alt="foto 4">
+      </div>
+    </section>
+
+    <!-- RIGHT: barra lateral -->
+    <aside class="sidebar">
+      <div class="card" style="margin-bottom:16px">
+        <div class="big" id="daysBig">—</div>
+        <div class="small">Dias juntos de puro <strong>AMOR</strong> ❤ </div>
+      </div>
+
+      <div class="card letter" style="margin-bottom:16px">
+        <h4 style="margin:0 0 8px;color:#b12b45">Cartinha</h4>
+        <h3s id="loveNote">“I choose you. Sempre será somente você, aquela que reina em todo o meu ser.
+Obrigado, meu amor, por ser a minha escolha, minha parceira, o amor que tanto desejei.
+Minha querida Senhora Bernardes, vulgo amor da minha vida, minha eterna esposa. ❤”</h3>
+        <div style="display:flex;gap:8px;margin-top:10px">
+        
+        </div>
+      </div>
+
+      <div class="card">
+        <h4 style="margin:0 0 8px;color:#b12b45">frase secreta <br> no futuro serei seu o que?</h4>
+        <div class="secret">
+          <input id="codeSecret" placeholder="frase secreta" style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+          <button class="btn" onclick="openSecret()">Abrir</button>
+        </div>
+        <div id="secretBox" style="display:none;margin-top:12px;padding:12px;border-radius:10px;background:linear-gradient(180deg,#fff0f2,#ffe6ed);color:#7b1b36">
+          🎉 Surpresa desbloqueada! Meu amor, minha vida, saiba que <strong>eu sou vosso Dono</strong>, por isso todo seu corpinho, cada cm me pertence...  <strong>pela eternidade</strong> 😈🍰
+        </div>
+      </div>
+    </aside>
+  </main>
+
+ 
+</div>
+
+<!-- player (oculto) - coloque aqui seu MP3 local: eterna_forest.mp3 -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="1.mp3" type="audio/mpeg">
+  Seu navegador não suporta áudio embutido. Coloque o arquivo <code>eterna_forest.mp3</code> na mesma pasta.
+</audio>
+
+<script>
+  // ---------- contador de dias juntos ----------
+  (function(){
+    const start = new Date("2025-04-23T00:00:00"); // data fornecida
+    const daysEl = document.getElementById('daysBig');
+    const daysText = document.getElementById('daysText');
+
+    function updateDays(){
+      const now = new Date();
+      const diff = Math.floor((now - start) / (1000*60*60*24));
+      const d = diff < 0 ? 0 : diff;
+      daysEl.textContent = d;
+      daysText.innerHTML = `<strong>${d}</strong> dias`;
+    }
+    updateDays();
+    setInterval(updateDays, 60*60*1000);
+  })();
+
+  // ---------- player controls ----------
+  const audio = document.getElementById('bgMusic');
+  const playBtn = document.getElementById('playBtn');
+  const muteBtn = document.getElementById('muteBtn');
+  let playing = false;
+  let muted = false;
+
+  playBtn.addEventListener('click', async () => {
+    if(!playing){
+      try {
+        await audio.play();
+        playing = true;
+        playBtn.innerText = '❚❚ Pausar';
+      } catch (e) {
+        // autoplay pode ser bloqueado; informar usuário
+        alert('O navegador bloqueou autoplay. Pressione "play" no controle de áudio ou permita reprodução.');
+      }
+    } else {
+      audio.pause();
+      playing = false;
+      playBtn.innerText = '▶︎ Tocar música';
+    }
+  });
+
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    audio.muted = muted;
+    muteBtn.innerText = muted ? '🔇 Mudo' : '🔈 Som';
+  });
+
+  // ---------- copiar / baixar cartinha ----------
+  function copyNote(){
+    const txt = document.getElementById('loveNote').value;
+    navigator.clipboard.writeText(txt).then(() => {
+      alert('Mensagem copiada para a área de transferência ✔');
+    }).catch(()=> alert('Não foi possível copiar. Use Ctrl+C.'));
+  }
+  function downloadNote(){
+    const txt = document.getElementById('loveNote').value;
+    const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'cartinha-para-vitoria.txt';
+    document.body.appendChild(a); a.click();
+    a.remove(); URL.revokeObjectURL(url);
+  }
+
+  // ---------- presente secreto ----------
+  function openSecret(){
+    const code = document.getElementById('codeSecret').value.trim().toLowerCase();
+    if(code === 'i choose you' || code === 'eu te escolho' || code === 'marido'){
+      document.getElementById('secretBox').style.display = 'block';
+    } else {
+      alert('Frase secreta incorreta bobinha ❤️');
+    }
+  }
+
+  // optional: start muted for privacy on page open
+  audio.muted = true;
+  muteBtn.innerText = '🔇 Mudo';
+</script>
+
+</body>
+</html>
